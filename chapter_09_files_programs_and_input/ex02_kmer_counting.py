@@ -17,7 +17,7 @@ length = int(sys.argv[1])
 cutoff = int(sys.argv[2])
 
 
-# N. KMER MAKING
+# 2. KMER MAKING
 def kmer_maker(seq, length):
     kmers = []
     for number in range(0, len(seq) - (length - 1), 1):
@@ -26,11 +26,16 @@ def kmer_maker(seq, length):
     return kmers
 
 
-# N. FILE READING
+kmer_count = {}
+
+# 3. FILE READING
 for file in os.listdir("./dna_seqs"):
     file_path = "./dna_seqs/" + file
     with open(file_path, "r") as infile:
         for line in infile:
             seq = line.strip().upper()
+            for kmer in kmer_maker(seq, length):
+                kmer_count[kmer] = kmer_count.get(kmer, 0) + 1
+
 
 # N. OUTPUT PRINTING
