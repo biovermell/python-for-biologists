@@ -39,3 +39,7 @@ for file in os.listdir("./dna_seqs"):
 
 
 # N. OUTPUT PRINTING
+for kmer, count in kmer_count.items():
+    if count > cutoff:
+        count = str(count)
+        print(f"Found {count} counts of {kmer}")
